@@ -53,11 +53,17 @@ class FileExplorerController extends GetxController {
     // getting storage lists
     storageList = await getStorageList();
 
+    // guard against empty storage list (e.g. permissions denied or no storage)
+    if (storageList.isEmpty) {
+      errorHappened.value = true;
+      isLoading.value = false;
+      return;
+    }
+
     // and here we will initialize currentDirectory and rootDirectory with the
     // first storage list (local storage)
     currentDir.value = storageList[0] as Directory;
     rootDirectory.value = storageList[0] as Directory;
-    storageList = storageList;
 
     // initializing the first directory list (root files and folders)
     await getDirFiles(directory: currentDir.value, filetypes: fileTypes);
