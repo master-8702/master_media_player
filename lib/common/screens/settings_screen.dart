@@ -183,9 +183,10 @@ class SettingsScreen extends StatelessWidget {
   void _copyEmailToClipboard(BuildContext context) {
     const email = 'contact@ibrahimselman.com';
 
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
     Clipboard.setData(const ClipboardData(text: email)).then((_) {
       // Show snackbar to  notify the user that the email is copied
-      ScaffoldMessenger.of(context).showSnackBar(
+      scaffoldMessenger.showSnackBar(
         const SnackBar(content: Text('Email copied to clipboard')),
       );
     });

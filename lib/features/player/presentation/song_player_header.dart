@@ -79,16 +79,21 @@ class SongPlayerHeader extends StatelessWidget {
                 ];
               },
               onSelected: (selectedValue) {
+                // capture context before the delayed async gap to avoid
+                // 'use_build_context_synchronously' lint
+                final ctx = context;
+
                 // this future .delayed is added in order to fix the
                 // showDialog and AlertDialog not handling onTap event properly
-
                 Future.delayed(const Duration(seconds: 0), () {
+                  // make sure the widget is still mounted before using context
+                  if (!ctx.mounted) return;
                   if (selectedValue == 'Add To Playlist') {
-                    addToPlaylist(context, playlistsController, song);
+                    addToPlaylist(ctx, playlistsController, song);
                   } else if (selectedValue == 'Sleep Timer') {
-                    return setSleepTimer(context, controller);
+                    setSleepTimer(ctx, controller);
                   } else if (selectedValue == 'Music Info') {
-                    showAudioMetadata(context, song);
+                    showAudioMetadata(ctx, song);
                   }
                 });
               },
