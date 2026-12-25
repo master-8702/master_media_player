@@ -53,10 +53,12 @@ class Song {
       if (str.length <= 13) {
         return Uint8List(13);
       } else {
-        final List<int> codeUnits = str.codeUnits;
-        final Uint8List unit8List = Uint8List.fromList(codeUnits);
-
-        return unit8List;
+        try {
+          return base64Decode(str);
+        } on FormatException {
+          // previously stored cover art used a lossy encoding; treat as missing
+          return Uint8List(13);
+        }
       }
     } else {
       return Uint8List(13);
@@ -66,12 +68,12 @@ class Song {
   static String? convertUint8ListToString(Uint8List? uint8list) {
     if (uint8list != null) {
       if (uint8list.length > 13) {
-        return String.fromCharCodes(uint8list);
+        return base64Encode(uint8list);
       } else {
-        return String.fromCharCodes(Uint8List(13));
+        return base64Encode(Uint8List(13));
       }
     } else {
-      return String.fromCharCodes(Uint8List(13));
+      return base64Encode(Uint8List(13));
     }
   }
 
