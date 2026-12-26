@@ -40,6 +40,7 @@ class SongPlayingScreenController extends GetxController {
   void onClose() {
     audioPlayer.value.dispose();
     artUri.value = '';
+    timerTextEditingController.dispose();
     super.onClose();
   }
 
